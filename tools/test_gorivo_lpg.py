@@ -1,4 +1,6 @@
 """Tests for gorivo_lpg.py (stdlib only)."""
+import contextlib
+import io
 import json
 import os
 import tempfile
@@ -42,6 +44,9 @@ class Parse(unittest.TestCase):
 
 class Update(unittest.TestCase):
     def setUp(self):
+        quiet = contextlib.redirect_stdout(io.StringIO())  # no ::error:: annotations from expected failures
+        quiet.__enter__()
+        self.addCleanup(quiet.__exit__, None, None, None)
         self.dir = tempfile.TemporaryDirectory()
         self.out = os.path.join(self.dir.name, "prices.json")
         with open(self.out, "w", encoding="utf-8") as f:
