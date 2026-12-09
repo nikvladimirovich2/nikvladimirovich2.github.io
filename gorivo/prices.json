@@ -1693,5 +1693,22 @@
  ],
  "updated": "2026-12-09T10:21:44Z",
  "schema": 1,
- "superseded": []
+ "superseded": [],
+ "lpg": [
+  {
+   "date": "2026-12-02",
+   "price": 118.65,
+   "min": 118.0,
+   "max": 118.9,
+   "chains": {
+    "AVIA": 118.9,
+    "EKO": 118.9,
+    "EURO PETROL": 118.4,
+    "MOL": 118.9,
+    "NIS PETROL": 118.4,
+    "OMV": 118.0
+   },
+   "source": "https://cene-goriva.com/"
+  }
+ ]
 }

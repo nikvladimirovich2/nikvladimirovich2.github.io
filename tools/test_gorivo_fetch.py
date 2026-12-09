@@ -1,4 +1,6 @@
 """Tests for gorivo_fetch.py (stdlib only): python3 -m unittest discover -s tools -p "test_*.py" """
+import contextlib
+import io
 import json
 import os
 import tempfile
@@ -53,6 +55,9 @@ class Parse(unittest.TestCase):
 
 class RunOnce(unittest.TestCase):
     def setUp(self):
+        quiet = contextlib.redirect_stdout(io.StringIO())  # no ::warning:: annotations from the fakes
+        quiet.__enter__()
+        self.addCleanup(quiet.__exit__, None, None, None)
         self.dir = tempfile.TemporaryDirectory()
         self.out = os.path.join(self.dir.name, "prices.json")
         self.calls = []
