@@ -41,6 +41,10 @@ jobs:
           GORIVO_POLL: ${{ github.event.schedule == '7 10 * * 5' || github.event.schedule == '7 12 * * 5' || inputs.poll == true }}
           GORIVO_POLL_MINUTES: "300"
         run: python3 tools/gorivo_fetch.py
+      - name: Autogas (TNG) price
+        # approximate price from cene-goriva.com; runs even if the notices failed, its own failure is visible
+        if: ${{ !cancelled() }}
+        run: python3 tools/gorivo_lpg.py
       - name: Commit
         # also after a failed fetch: notices that were read before the failure are kept
         if: ${{ !cancelled() }}
