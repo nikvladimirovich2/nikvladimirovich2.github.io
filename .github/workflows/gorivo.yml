@@ -1,17 +1,24 @@
 name: Gorivo prices
 
 # Weekly maximum fuel prices from must.gov.rs -> gorivo/prices.json (read by the Gorivo app).
-# New prices are published on Fridays by 15:00 Belgrade time: check every 20 min 12:00-16:40 UTC on
-# Fridays, plus once a day in case a notice comes late or is corrected.
+# New prices are published on Fridays by 15:00 Belgrade time. GitHub starts scheduled runs late or drops
+# them (seen Nov/Dec 2026: of ~15 Friday runs every 20 min only 1-2 ran, hours late), so instead of many
+# short runs a Friday run keeps polling every 5 min (up to 5 h) until this week's notice is in. Two start
+# times in case one is dropped; the daily run catches late or corrected notices.
 on:
   schedule:
-    - cron: "*/20 12-16 * * 5"
+    - cron: "7 10 * * 5"
+    - cron: "7 12 * * 5"
     - cron: "17 7 * * *"
   workflow_dispatch:
     inputs:
       extra_ids:
         description: "Extra notice ids to import (comma separated)"
         required: false
+      poll:
+        description: "Keep checking until this week's notice is in (up to 5 h)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -23,18 +30,25 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
+      - name: Self-test
+        run: python3 -m unittest discover -s tools -p "test_*.py"
       - name: Fetch new notices
         env:
           GORIVO_EXTRA_IDS: ${{ inputs.extra_ids }}
+          GORIVO_POLL: ${{ github.event.schedule == '7 10 * * 5' || github.event.schedule == '7 12 * * 5' || inputs.poll == true }}
+          GORIVO_POLL_MINUTES: "300"
         run: python3 tools/gorivo_fetch.py
       - name: Commit
+        # also after a failed fetch: notices that were read before the failure are kept
+        if: ${{ !cancelled() }}
         run: |
           if git diff --quiet -- gorivo/prices.json; then echo "no change"; exit 0; fi
           git config user.name "gorivo-bot"
           git config user.email "nikvladimirovich2@users.noreply.github.com"
           git add gorivo/prices.json
           git commit -m "gorivo: $(python3 -c "import json;p=json.load(open('gorivo/prices.json'))['prices'][-1];print(p['from'][:10], 'diesel', p['diesel'], 'bmb95', p['bmb95'])")"
+          git pull --rebase -q origin "${GITHUB_REF_NAME}"
           git push
