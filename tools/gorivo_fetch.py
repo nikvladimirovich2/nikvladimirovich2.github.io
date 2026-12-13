@@ -228,13 +228,19 @@ def run_once(out=OUT, fetch=get, extra_ids=(), pause=1.0):
 
 
 def has_this_weeks_notice(out=OUT, now=None):
-    """True when the newest stored notice started at most 2 days ago (this Friday's notice is already in)."""
+    """True when this week's notice is already stored: the newest notice starts no earlier than 2 days before the
+    latest Friday (on or before today). On a Friday morning that is still last week's notice -> False (keep
+    polling); from Friday's notice until next Friday -> True, so a manual or external run with polling on a
+    weekend or mid-week stops at once instead of polling for hours. The 2 days allow an early (holiday) notice."""
     now = now or dt.datetime.now(BELGRADE).replace(tzinfo=None)
     if not os.path.exists(out):
         return False
     with open(out, encoding="utf-8") as f:
         prices = json.load(f)["prices"]
-    return bool(prices) and dt.datetime.fromisoformat(prices[-1]["from"]) >= now - dt.timedelta(days=2)
+    if not prices:
+        return False
+    last_friday = now.date() - dt.timedelta(days=(now.weekday() - 4) % 7)
+    return dt.datetime.fromisoformat(prices[-1]["from"]).date() >= last_friday - dt.timedelta(days=2)
 
 
 def main():
