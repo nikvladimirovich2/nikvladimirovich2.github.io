@@ -134,7 +134,24 @@ class Polling(unittest.TestCase):
             friday_morning = dt.datetime(2026, 12, 11, 10, 0)
             self.assertFalse(g.has_this_weeks_notice(out, friday_morning))
             self.assertTrue(g.has_this_weeks_notice(out, dt.datetime(2026, 12, 5, 9, 0)))
+            # Up to the next Friday the stored notice counts as this week's (no hours of polling mid-week).
+            self.assertTrue(g.has_this_weeks_notice(out, dt.datetime(2026, 12, 6, 23, 0)))  # Sunday, 2 days 8 h later
+            self.assertTrue(g.has_this_weeks_notice(out, dt.datetime(2026, 12, 10, 20, 0)))  # Thursday evening
             self.assertFalse(g.has_this_weeks_notice(os.path.join(d, "missing.json")))
+
+    def test_has_this_weeks_notice_early_holiday_notice_counts(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "prices.json")
+            with open(out, "w", encoding="utf-8") as f:
+                json.dump({"prices": [{"id": 1, "from": "2026-12-10T15:00"}]}, f)  # published a day early
+            self.assertTrue(g.has_this_weeks_notice(out, dt.datetime(2026, 12, 11, 10, 0)))
+
+    def test_has_this_weeks_notice_empty_list(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "prices.json")
+            with open(out, "w", encoding="utf-8") as f:
+                json.dump({"prices": []}, f)
+            self.assertFalse(g.has_this_weeks_notice(out, dt.datetime(2026, 12, 11, 10, 0)))
 
 
 if __name__ == "__main__":

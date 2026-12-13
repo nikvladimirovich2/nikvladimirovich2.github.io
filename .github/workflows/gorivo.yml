@@ -2,9 +2,14 @@ name: Gorivo prices
 
 # Weekly maximum fuel prices from must.gov.rs -> gorivo/prices.json (read by the Gorivo app).
 # New prices are published on Fridays by 15:00 Belgrade time. GitHub starts scheduled runs late or drops
-# them (seen Nov/Dec 2026: of ~15 Friday runs every 20 min only 1-2 ran, hours late), so instead of many
-# short runs a Friday run keeps polling every 5 min (up to 5 h) until this week's notice is in. Two start
-# times in case one is dropped; the daily run catches late or corrected notices.
+# them (Nov/Dec 2026: of ~15 Friday runs every 20 min only 1-2 ran, hours late; on 11 Dec 2026 neither
+# Friday cron ran at all), so the Friday runs are started from OUTSIDE: cron-job.org calls the
+# workflow_dispatch API with poll=true on Fridays 13:05 and 16:05 Belgrade (setup: docs/gorivo-trigger.md).
+# A polling run checks every 5 min (up to 5 h) until this week's notice is in and stops at once if it already
+# is. The Friday crons below stay as a fallback; the daily run catches late or corrected notices.
+run-name: >-
+  ${{ github.event_name == 'schedule' && format('Gorivo prices (schedule {0})', github.event.schedule)
+  || (inputs.poll && 'Gorivo prices (poll, dispatch)') || 'Gorivo prices (dispatch)' }}
 on:
   schedule:
     - cron: "7 10 * * 5"
