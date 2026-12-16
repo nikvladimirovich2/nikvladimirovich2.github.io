@@ -24,6 +24,10 @@ on:
         description: "Keep checking until this week's notice is in (up to 5 h)"
         type: boolean
         default: false
+      cng:
+        description: "Also fetch the methane (CNG) price (normally only with the GORIVO_CNG_ENABLED variable)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -50,6 +54,14 @@ jobs:
         # approximate price from cene-goriva.com; runs even if the notices failed, its own failure is visible
         if: ${{ !cancelled() }}
         run: python3 tools/gorivo_lpg.py
+      - name: Methane (CNG) price
+        # average price per kg from metansrbija.rs (gorivo#8). Its terms of use forbid automated scraping without
+        # prior consent, so this runs only when the repository variable GORIVO_CNG_ENABLED is "true" (or by hand
+        # with the cng input). Own step after the notices and autogas: its failure shows as an error annotation but
+        # never fails the run, never blocks the commit of the other data and keeps the last stored methane value.
+        if: ${{ !cancelled() && (vars.GORIVO_CNG_ENABLED == 'true' || inputs.cng == true) }}
+        continue-on-error: true
+        run: python3 tools/gorivo_cng.py
       - name: Commit
         # also after a failed fetch: notices that were read before the failure are kept
         if: ${{ !cancelled() }}
