@@ -4,55 +4,62 @@ h1{color:#8a4b00;margin-bottom:4px}h2{margin-top:28px;color:#5a3300;font-size:1.
 .meta{color:#6b6156;font-size:.95em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #e3d5bd;padding:6px 8px;text-align:left;vertical-align:top}
 .card{background:#fff;border:1px solid #ecdcc0;border-radius:12px;padding:14px 18px;margin:12px 0}footer{margin-top:40px;color:#6b6156;font-size:.9em}</style></head><body>
 <h1>Beer Kit — Privacy Policy</h1>
-<p class="meta">Effective date: 25 November 2026 · Developer: nikvladimirovic · Contact: <a href="mailto:nikvladimirovich2@gmail.com">nikvladimirovich2@gmail.com</a></p>
-<h2>Summary</h2><p>Beer Kit (package <code>com.beerbattery.app</code>, formerly Beer Battery) is an entertainment app with three parts: <b>Beer Battery</b> counts the beers you tap in and shows them as a battery, <b>Beer Roulette</b> spins a carousel of beer taps and shows a beer style, and <b>One More Beer</b> shows the phrase “One more beer, please” in several languages with a transcription and audio. It cannot measure intoxication or determine whether you are safe to drive.</p>
-<h2>Data the app stores on your device</h2>
-<table><tr><th>Data</th><th>Purpose</th></tr><tr><td>Current beer count</td><td>Show the battery level</td></tr><tr><td>Battery limit setting</td><td>Show “full” at your chosen number</td></tr><tr><td>Last opened part of the app</td><td>Open the same part at the next start</td></tr><tr><td>Chosen app language (optional)</td><td>Show the app in English, Russian or Serbian; stored by Android</td></tr></table>
-<p>This data is stored only in the app's private storage on your phone and is never sent anywhere by the app. The roulette result is not stored.</p>
-<h2>Audio (text-to-speech)</h2><p>When you tap ▶ in One More Beer, the fixed phrase text is passed to your phone's text-to-speech engine
-(usually Google's). If no offline voice is installed for that language, that engine may create the audio online under its own
-privacy terms. The app itself calls no web service for this and sends nothing about you.</p>
-
-<h2>Advertising (Google AdMob)</h2>
-<p>The Google Play version shows a small banner ad provided by <b>Google AdMob</b> (Google Mobile Ads SDK) and uses
-Google's <b>User Messaging Platform</b> to ask for consent where the law requires it. According to Google's data
-disclosure for the Google Mobile Ads SDK, the SDK automatically collects and shares with Google, for advertising,
-analytics and fraud prevention:</p>
+<p class="meta">Effective date: 17 December 2026 · Developer / controller: nikvladimirovic · Contact: <a href="mailto:nikvladimirovich2@gmail.com">nikvladimirovich2@gmail.com</a></p>
+<h2>Summary</h2>
+<p>Beer Kit (package <code>com.beerbattery.app</code>, formerly Beer Battery) is an entertainment app for adults with three parts: <b>Beer Battery</b> counts the beers you tap in and shows them as a battery filling up to the limit you set, and above your limit shows a random humorous reminder to stop; <b>Beer Roulette</b> spins a carousel of beer taps and shows a beer style; <b>One More Beer</b> shows the phrase “One more beer, please” in the languages of several countries, with a transcription and audio.</p>
+<p>Beer Kit has no account, no login and no server operated by us. The few things it remembers are stored only on your device. The version distributed on Google Play shows a banner ad provided by Google AdMob; Google may collect and process certain data when it serves those ads, as described below.</p>
+<p>Beer Kit is for entertainment only. It cannot measure intoxication or determine whether you are safe to drive. Alcohol affects everyone differently. Do not drive after drinking.</p>
+<h2>What each part stores or sends</h2>
+<table><tr><th>Part</th><th>Stored on your device</th><th>Sent anywhere by the app</th></tr>
+<tr><td>Beer Battery</td><td>Current beer count and your battery limit (app-private storage). The over-limit reminders are built into the app; which one is on screen is kept only while the app is open.</td><td>Nothing</td></tr>
+<tr><td>Beer Roulette</td><td>Nothing. The spin result is shown only while the screen is open.</td><td>Nothing</td></tr>
+<tr><td>One More Beer</td><td>Nothing. The phrases, transcriptions and the country list are built into the app (an offline phrasebook file).</td><td>Only when you tap ▶: the fixed phrase text goes to your phone's text-to-speech engine (see Audio)</td></tr>
+<tr><td>Whole app</td><td>The last opened part (so the app opens it again) and, if you pick one, the app language (stored by Android itself on Android 13+, in the app's private storage on Android 8–12). A crash report, only after a crash. In the Google Play version, Google's consent SDK stores your ad consent choice.</td><td>Only the ad SDK in the Google Play version (see Advertising)</td></tr></table>
 <ul>
-<li><b>IP address</b>, which may be used to estimate the general location of the device;</li>
-<li><b>Product interactions</b>, such as app launches, taps and ad views;</li>
-<li><b>Diagnostic information</b>, such as app launch time and performance;</li>
-<li><b>Device identifiers</b>, such as the Android advertising ID and app set ID.</li>
+<li>This data never leaves your device through our code. We (the developer) cannot see it.</li>
+<li>It is excluded from Android cloud backup and device-to-device transfer.</li>
+<li><b>NEW SESSION</b> in Beer Battery resets the count; clearing the app's storage or uninstalling the app deletes everything listed above.</li>
 </ul>
-<p>This data is encrypted in transit. The app does <b>not</b> pass any of its own content (counts, settings,
-choices, phrases) to the ad SDK.</p>
+<h2>Audio (text-to-speech) in One More Beer</h2>
+<p>When you tap ▶, the app passes the fixed phrase text (for example “Noch ein Bier, bitte.”) and its language to the text-to-speech engine installed on your phone (usually Google's). If no offline voice is installed for that language, the engine may create the audio online, under that engine's own privacy terms. The app itself calls no web service for this and sends nothing about you; it does not record or listen to anything. If no voice is available, the app only offers to open the phone's text-to-speech settings.</p>
+<h2>Advertising (Google AdMob) — Google Play version</h2>
+<p>The Play version shows a banner ad at the bottom of the screen. It uses the <b>Google Mobile Ads SDK</b> and Google's <b>User Messaging Platform</b> (UMP) SDK (version 4.0.0 in this app). According to Google's published data disclosure for the Google Mobile Ads SDK (version 25.5.0 in this app), the SDK automatically collects and shares with Google, for advertising, analytics and fraud-prevention purposes:</p>
 <ul>
-<li><b>Consent:</b> in the EEA, the UK, Switzerland and other regions where required, Google's consent form is
-shown before personalised ads are requested. You can change your choice at any time in the app under
-<b>Settings → Ad privacy options</b>.</li>
+<li><b>IP address</b>, which may be used to estimate the general location of your device;</li>
+<li><b>Product interactions</b>, such as app launches, taps and ad/video views;</li>
+<li><b>Diagnostic information</b>, such as app launch time, hang rate and energy usage;</li>
+<li><b>Device and account identifiers</b>, such as the Android advertising ID, app set ID and, where applicable, other identifiers related to signed-in accounts on the device.</li>
+</ul>
+<p>This data is encrypted in transit (TLS). The app does <b>not</b> pass your beer count, your limit, roulette results, phrases or any other app content to the ad SDK. No mediation partners (other ad networks) are used.</p>
+<ul>
+<li><b>Consent (EEA, UK, Switzerland and other regions where required):</b> on launch the app asks Google's UMP SDK whether consent is required and, if so, shows Google's consent form before personalised ads can be requested. You can change your choice at any time under <b>Settings → Ad privacy options</b> (shown when applicable in your region).</li>
+<li><b>US state privacy laws:</b> you can limit ad personalisation by resetting or deleting your advertising ID in Android settings and by managing your Google ad settings at <a href="https://myadcenter.google.com">myadcenter.google.com</a>.</li>
 <li><b>Advertising ID:</b> you can reset or delete it in Android Settings → Privacy → Ads.</li>
-<li>How Google uses this data: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>
-and <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+<li>How Google uses this data: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a> and <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
 </ul>
+<p>The <b>ad-free build</b>, if distributed, contains no advertising SDK and transmits no data.</p>
 <h2>Crash reports</h2>
-<p>If the app crashes, a technical report (app version, Android version, error details) is saved on your device
-only. On the next launch the app offers to <b>share</b> it with the developer; it is sent only if you choose to,
-using an app you pick (for example e-mail). You can also delete it. Nothing is uploaded automatically.</p>
+<p>If the app crashes, a technical report (app version, device model, Android version and error details) is saved in the app's private storage on your device only. On the next launch the app offers to <b>share</b> it with the developer; it is sent only if you choose to, using an app you pick (for example e-mail). You can also delete it. Nothing is uploaded automatically.</p>
 <h2>What we do not do</h2>
 <ul><li>No account, login or registration.</li><li>No server of our own; we (the developer) cannot see any of your data.</li>
-<li>No analytics or tracking SDKs of our own, no sale of data.</li>
-<li>No access to location, contacts, camera, microphone, photos or files.</li>
-<li>App data is excluded from Android cloud backup.</li></ul>
+<li>No analytics, crash-reporting or tracking SDKs of our own, no sale of data.</li>
+<li>No access to location, contacts, camera, microphone, photos, health data or files; no audio recording.</li></ul>
 <h2>Children</h2>
-<p>The app is intended only for adults of legal drinking age and is not directed to children.</p>
-<h2>Data deletion and your rights</h2>
-<p>All app data stays on your device and is deleted when you clear the app's storage or uninstall it. Because we
-hold no personal data on any server, there is no account to delete. Data collected by Google for advertising is
-governed by Google's policies; you can reset your advertising ID and manage ad settings in Android and at
-<a href="https://myadcenter.google.com">myadcenter.google.com</a>. Depending on where you live (for example GDPR, UK GDPR,
-CCPA/CPRA) you may have rights to access, delete or object; contact us at <a href="mailto:nikvladimirovich2@gmail.com">nikvladimirovich2@gmail.com</a>.</p>
+<p>Beer Kit is intended for adults of legal drinking age only and is not directed to children.</p>
+<h2>Data retention and deletion</h2>
+<ul>
+<li>On-device data: until you start a new session (beer count only), clear app data, or uninstall.</li>
+<li>Data collected by Google through AdMob: governed by Google's retention policies; we cannot access or delete it on your behalf, but you can reset your advertising ID and manage Google ad settings.</li>
+<li>Because we hold no data about you on any server, there is no account to delete.</li>
+</ul>
+<h2>Your rights</h2>
+<p>Depending on where you live (for example GDPR, UK GDPR, CCPA/CPRA) you may have rights to access, delete or object to processing of personal data. Since we do not hold personal data, requests about ad data should be directed to Google; you may also contact us at <a href="mailto:nikvladimirovich2@gmail.com">nikvladimirovich2@gmail.com</a>.</p>
 <h2>Changes</h2>
-<p>25 November 2026: Beer Battery became Beer Kit and now also contains Beer Roulette and One More Beer; added the last opened part and text-to-speech. If the app's data practices change, this page will be updated and the effective date revised.</p>
+<ul>
+<li>17 December 2026: Beer Battery shows random reminders above your limit (built into the app, no new data); this policy now describes each of the three parts separately.</li>
+<li>25 November 2026: Beer Battery became Beer Kit and also contains Beer Roulette and One More Beer; added the last opened part and text-to-speech.</li>
+</ul>
+<p>We will update this page when the app's data practices change and revise the effective date.</p>
 <p class="meta">Beer Kit is for entertainment only. Please drink responsibly, and never drive after drinking.</p>
 <footer>Developer: nikvladimirovic · Contact: <a href="mailto:nikvladimirovich2@gmail.com">nikvladimirovich2@gmail.com</a> · <a href="/">All apps</a></footer>
 </body></html>
