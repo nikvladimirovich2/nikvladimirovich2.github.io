@@ -1713,9 +1713,17 @@
    "diesel": 226.0,
    "bmb95": 187.0,
    "url": "https://www.must.gov.rs/vest/23413/obavestenje-o-najvisoj-maloprodajnoj-ceni-derivata-nafte-evro-dizel-i-evro-premijum-bmb-95.php"
+  },
+  {
+   "id": 23497,
+   "from": "2026-12-31T15:00",
+   "to": "2027-01-08T15:00",
+   "diesel": 223.0,
+   "bmb95": 184.0,
+   "url": "https://www.must.gov.rs/vest/23497/obavestenje-o-najvisoj-maloprodajnoj-ceni-derivata-nafte-evro-dizel-i-evro-premijum-bmb-95.php"
   }
  ],
- "updated": "2026-12-25T12:05:41Z",
+ "updated": "2026-12-31T15:22:43Z",
  "schema": 1,
  "superseded": [],
  "lpg": [
